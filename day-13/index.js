@@ -1,63 +1,88 @@
-
-// const para = document.getElementById("para");
-
-// para.innerText="I am paragraph text from JS file";
-// para.style.border="1px solid red"
-// para.style.backgroundColor="teal"
-// para.style.color="white"
-
-// const btnDiv = document.getElementById("btn");
-// const btn = document.createElement("button");
-// btn.innerText="Click Me..!!";
-// btn.style.padding="10px";
-// btn.style.border="none";
-// btn.style.backgroundColor="yellowgreen";
-// btn.style.color="white";
-// btn.style.borderRadius="5px"
-// btnDiv.append(btn)
+//Synchronous and asynchronous, single threaded language, single line execution at a time
 
 
-
-// btn.addEventListener("click",()=>{
-//     console.log("clicked inside eventListener")
-// })
+//API call:> Async, setTimeout
 
 
+// async function myFun (){
+//     console.log("Async execution in async function")
+// }
 
-let form = document.getElementById("form");
-let btn = document.getElementById("btn");
+//Asynchronous behavior
 
+// console.log("synchronous execution before setTimeout")
 
-form.addEventListener("submit", (e)=>{
-    e.preventDefault();
+// setTimeout(()=>{
+//     console.log("async task 1")
+// }, 2000)
 
-    let fullName = document.getElementById("fullName").value;
-    let email= document.getElementById("email").value;
-    let password = document.getElementById("password").value;
+// setTimeout(()=>{
+//     console.log("async task 2")
+// }, 1000)
 
-    let obj = {
-        fullName, email, password
-    }
+// setTimeout(()=>{
+//     console.log("async task 3")
+// }, 3000)
 
-    let arr = JSON.parse(localStorage.getItem("userData"))|| [];
-
-    for(let i=0; i<arr.length; i++){
-        if(arr[i].email == obj.email){
-            return alert("Duplicate email found")
-        }
-    }
-
-    arr.push(obj)
-
-    localStorage.setItem("userData",JSON.stringify(arr));
+// setTimeout(()=>{
+//     console.log("async task 4")
+// }, 0)
 
 
-     let dataFromLocalStorage=JSON.parse(localStorage.getItem("userData"));
-    console.log(dataFromLocalStorage)
-})
+// console.log("synchronous execution after setTimeout")
 
-const loginButton = document.getElementById("login");
+//Promise:-> Pending, fullfilled, Rejected
 
-loginButton.addEventListener("click", ()=>{
-    window.location.href="login.html"
-})
+
+async function getData(){
+    const res = await fetch("https://fakestoreapi.com/products");
+    const response = await res.json();
+    appendData(response)
+}
+
+
+function appendData(data){
+    const parentDiv = document.getElementById("parent");
+
+    data.forEach((el, i)=>{
+        const childDiv = document.createElement("div");
+        // childDiv.style.border="1px solid blue"
+        // childDiv.style.width="25%";
+        childDiv.style.textAlign="center"
+        childDiv.style.boxShadow="rgba(240, 46, 170, 0.4) 5px 5px, rgba(240, 46, 170, 0.3) 10px 10px, rgba(240, 46, 170, 0.2) 15px 15px, rgba(240, 46, 170, 0.1) 20px 20px, rgba(240, 46, 170, 0.05) 25px 25px"
+
+        const cat = document.createElement("p");
+        cat.innerText=el.category;
+
+        const img = document.createElement("img");
+        img.src=el.image;
+        img.style.width="200px";
+        img.style.height="200px"
+
+        const title = document.createElement("p");
+        title.innerText=el.title
+
+        const price = document.createElement("p");
+        price.innerText=el.price
+
+        const desc = document.createElement("p");
+        desc.innerText=el.description;
+
+        const button = document.createElement("button");
+        button.innerText="Buy Now";
+        button.style.border="1px solid none";
+        button.style.padding="5px";
+        button.style.width="90%"
+        button.style.backgroundColor="yellowgreen";
+        button.style.color="black"
+
+        childDiv.append(cat, img, title, price, desc, button);
+
+        parentDiv.append(childDiv)
+
+    })
+}
+
+getData()
+
+

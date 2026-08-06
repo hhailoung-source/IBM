@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <style>
-  form{
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
             border: 1px solid gray;
             width: 30%;
             padding: 10px;
@@ -14,15 +14,12 @@
             text-align: center;
         }
 
-
         input{
             width: 98%;
             padding: 10px;
             margin-top: 15px;
 
-
         }
-
 
         #btn{
             width: 90%;
@@ -30,15 +27,23 @@
             padding: 10px;
             margin-bottom: 20px;
         }
-</style>
+    </style>
 </head>
 <body>
-  <form id="form">
-    <input type="text" id="fullname" placeholder="Full Name">
-    <input type="text" id="email" placeholder="Email">
-    <input type="text" id="password" placeholder="Password">
-    <button type="submit" id="btn">Click Me</button>
-  </form>
-<script src="index.js"></script>
+    <form id="form">
+        <h2>Register Page</h2>
+        <input type="text" id="fullName" placeholder="Full name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button type="submit" id="btn">Register</button>
+
+    </form>
+
+    <h3>If you already have account</h3>
+    <button id="login">Login</button>
+
+    
 </body>
+
+<script src="index.js"></script>
 </html>
